@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morvia — aluguel do mês sem planilha</title>
+    <meta
+      name="description"
+      content="Caderneta offline do locador pessoa física: competências geradas, recebimento integral, metade ou parcial e recibo pronto para imprimir. Sem conta, sem servidor."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23232946'/%3E%3Crect x='10' y='5' width='12' height='22' rx='2' fill='%23e07a5f'/%3E%3Ccircle cx='19' cy='16' r='1.8' fill='%23ffd56a'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="topo">
+      <a class="marca" href="#inicio" aria-label="Morvia, início">
+        <span class="marca-porta" aria-hidden="true"
+          ><span class="marca-fecho"></span
+        ></span>
+        Morvia
+      </a>
+      <nav class="topo-nav" aria-label="Seções">
+        <a href="#como">Como funciona</a>
+        <a href="#planos">Planos</a>
+        <a class="topo-cta" href="#caderneta">Abrir a caderneta</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-texto">
+          <p class="hero-selo">Locador pessoa física · offline · sem conta</p>
+          <h1>O aluguel do mês,<br /><em>sem planilha.</em></h1>
+          <p class="hero-apoio">
+            Competências geradas, recebimento em um toque e recibo pronto para
+            imprimir — direto no navegador.
+          </p>
+          <div class="hero-acoes">
+            <a class="botao botao-primario" href="#caderneta"
+              >Abrir a caderneta</a
+            >
+            <span class="hero-nota">Dados de demonstração, fictícios</span>
+          </div>
+        </div>
+        <div class="porta-cena" aria-hidden="true">
+          <div class="porta-luz"></div>
+          <div class="porta">
+            <span class="porta-painel porta-painel-alto"></span>
+            <span class="porta-painel porta-painel-baixo"></span>
+            <span class="porta-macaneta"></span>
+            <span class="porta-numero">402</span>
+          </div>
+          <div class="porta-recibo">
+            <span>Recibo nº 007</span>
+            <strong>R$ 1.850,00</strong>
+            <small>maio · recebido via Pix</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="como" id="como">
+        <h2>Três gestos, todo mês</h2>
+        <ol class="como-lista">
+          <li>
+            <span class="como-num">1</span>
+            <h3>Cadastre o imóvel</h3>
+            <p>
+              Contrato com valor, vencimento e meses. As competências nascem
+              geradas.
+            </p>
+          </li>
+          <li>
+            <span class="como-num">2</span>
+            <h3>Marque o recebimento</h3>
+            <p>
+              Integral, metade ou parcial. O saldo fica visível, sem conta de
+              cabeça.
+            </p>
+          </li>
+          <li>
+            <span class="como-num">3</span>
+            <h3>Emita o recibo</h3>
+            <p>
+              Numerado, com valor por extenso, pronto para imprimir ou salvar em
+              PDF.
+            </p>
+          </li>
+        </ol>
+        <p class="como-aviso">
+          A Morvia é uma caderneta de demonstração: não é software de
+          imobiliária, não calcula índice de reajuste nem imposto de aluguel
+          (carnê-leão). O reajuste é registrado com o novo valor informado pelo
+          locador.
+        </p>
+      </section>
+
+      <section
+        class="caderneta"
+        id="caderneta"
+        aria-label="Caderneta de aluguéis"
+      >
+        <div class="caderneta-cabeca">
+          <div>
+            <h2>A caderneta</h2>
+            <p class="caderneta-apoio">
+              <span id="locador-nome">—</span> · dados salvos só neste navegador
+              <button
+                class="info"
+                type="button"
+                data-popover="Sem servidor e sem conta: imóveis, contratos e recebimentos ficam no armazenamento local do navegador. Use Exportar para guardar uma cópia em JSON."
+              >
+                <span aria-hidden="true">i</span
+                ><span class="sr">Sobre os dados</span>
+              </button>
+            </p>
+          </div>
+          <div class="caderneta-acoes">
+            <button class="botao botao-claro" id="btn-exportar" type="button">
+              Exportar
+            </button>
+            <button class="botao botao-claro" id="btn-importar" type="button">
+              Importar
+            </button>
+            <input
+              id="input-importar"
+              type="file"
+              accept="application/json"
+              hidden
+            />
+            <button class="botao botao-claro" id="btn-demo" type="button">
+              Restaurar demo
+            </button>
+          </div>
+        </div>
+
+        <div class="resumo" id="resumo" aria-live="polite"></div>
+
+        <div class="caderneta-grade">
+          <div class="coluna-lista">
+            <div class="lista-cabeca">
+              <div id="seletor-imovel"></div>
+              <div class="lista-botoes">
+                <button
+                  class="botao botao-pequeno"
+                  id="btn-novo-imovel"
+                  type="button"
+                >
+                  + Imóvel
+                </button>
+                <button
+                  class="botao botao-pequeno"
+                  id="btn-novo-contrato"
+                  type="button"
+                >
+                  + Contrato
+                </button>
+                <button
+                  class="botao botao-pequeno"
+                  id="btn-reajuste"
+                  type="button"
+                >
+                  Reajustar
+                </button>
+              </div>
+            </div>
+            <p class="contrato-linha" id="contrato-linha"></p>
+            <ul class="competencias" id="competencias"></ul>
+          </div>
+
+          <aside class="coluna-recibo" aria-label="Recibo">
+            <div id="recibo-area"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="planos" id="planos">
+        <h2>Planos <span class="demo-selo">valores de demonstração</span></h2>
+        <div class="planos-grade">
+          <article class="plano">
+            <h3>Caderneta</h3>
+            <p class="plano-preco">R$ 0 <small>/mês · demo</small></p>
+            <ul>
+              <li>Até 3 imóveis</li>
+              <li>Competências e recibos</li>
+              <li>Offline, sem conta</li>
+            </ul>
+            <a class="botao botao-claro" href="#caderneta">Usar agora</a>
+          </article>
+          <article class="plano plano-destaque">
+            <h3>Família</h3>
+            <p class="plano-preco">R$ 19 <small>/mês · demo</small></p>
+            <ul>
+              <li>Imóveis ilimitados</li>
+              <li>Backup automático</li>
+              <li>Resumo anual para o contador</li>
+            </ul>
+            <a class="botao botao-primario" href="#caderneta"
+              >Começar pela demo</a
+            >
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <span>Morvia — caderneta de aluguéis do locador pessoa física.</span>
+      <span
+        >Demonstração com dados fictícios. Não calcula imposto nem índice.</span
+      >
+    </footer>
+
+    <div id="modal-raiz"></div>
+    <div id="toast-raiz" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
