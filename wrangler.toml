@@ -1,0 +1,11 @@
+name = "morvia"
+compatibility_date = "2025-06-01"
+workers_dev = true
+routes = [{ pattern = "morvia.edsondev.com.br", custom_domain = true }]
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+
+[vars]
+APP_URL = "https://morvia.edsondev.com.br"
