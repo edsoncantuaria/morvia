@@ -6,6 +6,7 @@ import "@fontsource/figtree/600.css";
 import "@fontsource/figtree/700.css";
 import "@fontsource/figtree/800.css";
 import "./style.css";
+import { createMorph } from "morphicons/dom";
 import {
   formatarReais,
   gerarCompetencias,
@@ -190,7 +191,15 @@ function criarCombo(
   botao.setAttribute("aria-haspopup", "listbox");
   botao.setAttribute("aria-expanded", "false");
   botao.setAttribute("aria-label", rotuloAcessivel);
-  botao.innerHTML = `<span>${esc(atual?.rotulo ?? "—")}</span><span class="combo-seta" aria-hidden="true">▾</span>`;
+  /* Chevron de estado (fechado/aberto) com morph de mola na cor do sistema. */
+  const chevronFechado = "M6 9l6 6 6-6";
+  const chevronAberto = "M6 15l6-6 6 6";
+  botao.innerHTML = `<span>${esc(atual?.rotulo ?? "—")}</span><span class="combo-seta" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${chevronFechado}"/></svg></span>`;
+  const morphChevron = createMorph(
+    botao.querySelector("path") as SVGPathElement,
+    chevronFechado,
+    { reducedMotion: "user", strokeWidth: 2 },
+  );
   const lista = document.createElement("ul");
   lista.className = "combo-lista";
   lista.setAttribute("role", "listbox");
@@ -224,6 +233,7 @@ function criarCombo(
     lista.hidden = true;
     raiz.classList.remove("aberto");
     botao.setAttribute("aria-expanded", "false");
+    morphChevron.morphTo(chevronFechado);
     document.removeEventListener("click", fora);
   };
   const fora = (e: MouseEvent) => {
@@ -234,6 +244,7 @@ function criarCombo(
     lista.hidden = !abrir;
     raiz.classList.toggle("aberto", abrir);
     botao.setAttribute("aria-expanded", String(abrir));
+    morphChevron.morphTo(abrir ? chevronAberto : chevronFechado);
     if (abrir) document.addEventListener("click", fora);
   });
   raiz.append(botao, lista);

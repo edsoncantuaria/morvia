@@ -564,10 +564,8 @@ input {
 }
 .combo-seta {
   color: var(--coral-forte);
-  transition: transform 0.15s ease;
-}
-.combo.aberto .combo-seta {
-  transform: rotate(180deg);
+  display: inline-flex;
+  flex: none;
 }
 .combo-lista {
   position: absolute;
