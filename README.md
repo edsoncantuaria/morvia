@@ -1,70 +1,76 @@
 # Morvia
 
-**O aluguel do mês, sem planilha.** Caderneta offline do locador pessoa
-física: competências geradas, recebimento em um toque e recibo pronto para
-imprimir — direto no navegador, sem conta e sem servidor.
+**[English](README.md)** · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-![Landing da Morvia: parede índigo-noite, porta coral entreaberta com luz âmbar e o recibo do mês](capturas/landing-1440.png)
+**The monthly rent, without a spreadsheet.** Offline ledger for the
+individual landlord: generated billing periods, one-tap payment recording
+and a receipt ready to print — right in the browser, no account and no
+server.
 
-## O que faz
+![Morvia landing page: indigo-night wall, coral door ajar with amber light and the month's receipt](capturas/landing-1440.png)
 
-- **Imóvel + contrato → competências geradas** mês a mês, com vencimento e
-  status (em aberto, atrasado, parcial, recebido).
-- **Recebimento integral, metade ou parcial**, com forma (Pix, transferência,
-  dinheiro, boleto do banco do inquilino) e saldo sempre visível.
-- **Recibo numerado com valor por extenso**, pronto para imprimir ou salvar
-  em PDF; recibo parcial declara o saldo em aberto.
-- **Reajuste registrado, não calculado**: o locador informa o novo valor e a
-  partir de qual competência ele vale. Nenhum índice é calculado.
-- **Resumo do mês e do ano** (a receber, recebido, em aberto).
-- **Exportar/importar em JSON** e demonstração restaurável. Os dados ficam
-  só no navegador de quem usa.
+## What it does
 
-![A caderneta: competências com fechadura numerada à esquerda, recibo à direita](capturas/caderneta-1440.png)
+- **Property + contract → billing periods** generated month by month, with
+  due date and status (open, late, partial, paid).
+- **Full, half or partial payment**, with method (Pix, bank transfer, cash,
+  tenant's bank slip) and the balance always visible.
+- **Numbered receipt with the amount spelled out**, ready to print or save
+  as PDF; a partial receipt states the open balance.
+- **Adjustment recorded, not calculated**: the landlord enters the new
+  amount and from which billing period it applies. No index is computed.
+- **Monthly and yearly summary** (to receive, received, open).
+- **Export/import as JSON** and a restorable demo. Data stays only in the
+  user's browser.
 
-| Celular — landing | Celular — caderneta |
+![The ledger: billing periods with numbered locks on the left, receipt on the right](capturas/caderneta-1440.png)
+
+| Mobile — landing | Mobile — ledger |
 |---|---|
-| ![Landing no celular](capturas/landing-390.png) | ![Caderneta no celular](capturas/caderneta-390.png) |
+| ![Landing on mobile](capturas/landing-390.png) | ![Ledger on mobile](capturas/caderneta-390.png) |
 
-## Recorte (o que a Morvia não é)
+## Scope (what Morvia is not)
 
-A Morvia é a caderneta de quem tem um ou poucos imóveis e quer sair da
-planilha hoje. Não é software de imobiliária (sem repasse, vistoria ou funil
-de locação), não cobra via Pix, não calcula índice de reajuste e não calcula
-imposto de aluguel (carnê-leão). Avisos completos em [LEGAL.md](LEGAL.md).
-Todos os dados da demonstração são fictícios, e os preços dos planos são
-valores de demonstração.
+Morvia is the ledger for someone who owns one or a few properties and wants
+to leave the spreadsheet today. It is not real-estate agency software (no
+disbursement, inspection or rental funnel), does not charge via Pix, does
+not calculate adjustment indices and does not calculate rental tax
+(carnê-leão). Full notices in [LEGAL.md](LEGAL.md). All demo data is
+fictional, and plan prices are demo values.
 
-## Identidade
+## Identity
 
-"A porta": parede índigo-noite `#232946`, porta coral `#E07A5F` entreaberta
-com luz âmbar `#FFD56A` vazando pela fresta, competências como fechaduras
-numeradas e o recibo como folha que assenta. Besley nos títulos e valores,
-Figtree na interface. Referências de princípio (não de visual): apps de
-locador offline sem cadastro (Meus Aluguéis, Aluguel Fácil) — abrir e usar,
-sem conta; e recibos domésticos em papel — número, extenso e assinatura.
+"The door": indigo-night wall `#232946`, coral door `#E07A5F` ajar with
+amber light `#FFD56A` leaking through the gap, billing periods as numbered
+locks and the receipt as a sheet that settles. Besley for headings and
+amounts, Figtree for the interface. Principle references (not visual):
+offline landlord apps without sign-up (Meus Aluguéis, Aluguel Fácil) —
+open and use, no account; and household paper receipts — number, words and
+signature.
 
-## Como rodar
+## Running
+
+Node.js 20+.
 
 ```sh
 npm install
-npm run dev        # desenvolvimento
-npm run build      # build de produção em dist/
-npm run preview    # serve o build
+npm run dev        # development
+npm run build      # production build in dist/
+npm run preview    # serves the build
 ```
 
-## Verificação
+## Verification
 
 ```sh
-npm run check      # tipos + lint + formato
-npm test           # núcleo: competências, saldo, extenso, recibo, resumo
-npm run test:e2e   # fluxo completo no navegador (Playwright)
+npm run check      # types + lint + format
+npm test           # core: billing periods, balance, words, receipt, summary
+npm run test:e2e   # full browser flow (Playwright)
 npm run screenshots
 ```
 
-Stack: Vite + TypeScript sem framework de UI; núcleo de regras puro em
-`src/core.ts`, testável sem navegador.
+Stack: Vite + TypeScript with no UI framework; rule core pure in
+`src/core.ts`, testable without a browser.
 
-## Licença
+## License
 
-MIT — ver [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
