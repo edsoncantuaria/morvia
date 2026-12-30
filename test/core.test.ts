@@ -2,166 +2,198 @@ import { describe, expect, it } from "vitest";
 import {
   gerarCompetencias,
   metadeDoSaldo,
-  parseReais,
-  resumoAno,
+  recebidoPorCompetencia,
+  resumoPeriodo,
   saldoCentavos,
   statusCompetencia,
-  textoRecibo,
-  valorPorExtenso,
   type Contrato,
 } from "../src/core";
+import { estadoVazio, hashBackup, normalizarEstado } from "../src/estado";
+import { cadernetaExemplo } from "../src/exemplo";
+import { valorPorExtenso } from "../src/extenso";
+import {
+  codigoIntegridade,
+  mascaraDocumento,
+  mascaraTelefone,
+  parseData,
+  parseValor,
+} from "../src/formato";
+import { codigoRecibo, textoRecibo, type Recibo } from "../src/recibo";
 
 const contrato: Contrato = {
   id: "c1",
   imovelId: "i1",
-  inquilino: "Marina Duarte (fictícia)",
+  inquilino: "Marina Duarte",
+  inquilinoDoc: "",
+  inquilinoTelefone: "",
   valorCentavos: 185000,
   diaVencimento: 10,
   inicio: "2026-01",
   meses: 12,
-  reajustes: [
-    {
-      desde: "2026-07",
-      valorCentavos: 195000,
-      rotulo: "reajuste anual combinado",
-    },
-  ],
+  reajustes: [{ desde: "2026-07", valorCentavos: 195000, motivo: "annual" }],
 };
 
-describe("gerarCompetencias", () => {
-  it("gera 12 competências com vencimento e rótulo", () => {
+const recibo: Recibo = {
+  numero: 7,
+  chave: "c1:2026-05",
+  recebidoCentavos: 92500,
+  saldoCentavos: 92500,
+  forma: "pix",
+  data: "2026-05-10",
+  locador: "Carlos Menezes",
+  locadorDoc: "",
+  inquilino: "Marina Duarte",
+  inquilinoDoc: "",
+  imovel: "Apartment 402",
+  endereco: "Rua das Palmeiras, 120",
+  cidade: "Campinas/SP",
+};
+
+describe("competências", () => {
+  it("gera, reajusta a partir do mês informado e limita o vencimento", () => {
     const lista = gerarCompetencias(contrato);
     expect(lista).toHaveLength(12);
-    expect(lista[0]).toMatchObject({
-      anoMes: "2026-01",
-      rotulo: "janeiro de 2026",
-      vencimento: "2026-01-10",
-      valorCentavos: 185000,
-    });
-    expect(lista[11].anoMes).toBe("2026-12");
-  });
-
-  it("aplica o reajuste só a partir da competência informada", () => {
-    const lista = gerarCompetencias(contrato);
+    expect(lista[0].vencimento).toBe("2026-01-10");
     expect(lista[5].valorCentavos).toBe(185000);
     expect(lista[6].valorCentavos).toBe(195000);
+    const fim = gerarCompetencias({ ...contrato, diaVencimento: 31 });
+    expect(fim[1].vencimento).toBe("2026-02-28");
   });
 
-  it("limita o vencimento ao último dia do mês", () => {
-    const lista = gerarCompetencias({
-      ...contrato,
-      diaVencimento: 31,
-      meses: 2,
-    });
-    expect(lista[1].vencimento).toBe("2026-02-28");
-  });
-});
-
-describe("status e saldo", () => {
-  const [jan] = gerarCompetencias(contrato);
-  it("aberto, atrasado, parcial e recebido", () => {
-    expect(statusCompetencia(jan, undefined, "2026-01-05")).toBe("aberto");
-    expect(statusCompetencia(jan, undefined, "2026-01-20")).toBe("atrasado");
-    const parcial = {
-      recebidoCentavos: 92500,
-      forma: "Pix",
-      data: "2026-01-10",
-      reciboNumero: 1,
-    };
-    expect(statusCompetencia(jan, parcial, "2026-01-20")).toBe("parcial");
-    expect(saldoCentavos(jan, parcial)).toBe(92500);
-    const total = { ...parcial, recebidoCentavos: 185000 };
-    expect(statusCompetencia(jan, total, "2026-01-20")).toBe("recebido");
-    expect(saldoCentavos(jan, total)).toBe(0);
-  });
-
-  it("metade do saldo arredonda para cima", () => {
+  it("status, saldo e soma de recebimentos parciais", () => {
+    const lista = gerarCompetencias(contrato);
+    const [jan] = lista;
+    expect(statusCompetencia(jan, 0, "2026-01-05")).toBe("open");
+    expect(statusCompetencia(jan, 0, "2026-01-20")).toBe("overdue");
+    expect(statusCompetencia(jan, 92500, "2026-01-20")).toBe("partial");
+    expect(statusCompetencia(jan, 185000, "2026-01-20")).toBe("paid");
+    expect(saldoCentavos(jan, 92500)).toBe(92500);
     expect(metadeDoSaldo(185001)).toBe(92501);
-    expect(metadeDoSaldo(185000)).toBe(92500);
+    const parcela = { chave: jan.chave, recebidoCentavos: 92500 };
+    const recebidos = recebidoPorCompetencia([parcela, parcela]);
+    const resumo = resumoPeriodo(lista, recebidos, "2026");
+    expect(resumo.recebidoCentavos).toBe(185000);
+    expect(resumo.previstoCentavos).toBe(6 * 185000 + 6 * 195000);
   });
 });
 
-describe("valores", () => {
-  it("parseReais aceita formato brasileiro e rejeita lixo", () => {
-    expect(parseReais("1.850,00")).toBe(185000);
-    expect(parseReais("1850")).toBe(185000);
-    expect(parseReais("R$ 925,50")).toBe(92550);
-    expect(parseReais("abc")).toBeNull();
-    expect(parseReais("0")).toBeNull();
+describe("entradas", () => {
+  it("lê valores em notação brasileira e inglesa", () => {
+    expect(parseValor("1.850,00")).toBe(185000);
+    expect(parseValor("1,850.00")).toBe(185000);
+    expect(parseValor("1,850")).toBe(185000);
+    expect(parseValor("R$ 925,50")).toBe(92550);
+    expect(parseValor("925.50")).toBe(92550);
+    expect(parseValor("abc")).toBeNull();
+    expect(parseValor("0")).toBeNull();
   });
 
-  it("valor por extenso", () => {
-    expect(valorPorExtenso(185000)).toBe("mil oitocentos e cinquenta reais");
-    expect(valorPorExtenso(100)).toBe("um real");
-    expect(valorPorExtenso(92550)).toBe(
+  it("recusa data inexistente", () => {
+    expect(parseData("29/02/2028")).toBe("2028-02-29");
+    expect(parseData("31/02/2026")).toBeNull();
+  });
+
+  it("mascara telefone e CPF/CNPJ", () => {
+    expect(mascaraTelefone("11987654321")).toBe("(11) 98765-4321");
+    expect(mascaraTelefone("1134567890")).toBe("(11) 3456-7890");
+    expect(mascaraTelefone("1")).toBe("(1");
+    expect(mascaraTelefone("")).toBe("");
+    expect(mascaraDocumento("12345678909")).toBe("123.456.789-09");
+    expect(mascaraDocumento("12345678000195")).toBe("12.345.678/0001-95");
+    expect(mascaraDocumento("12abc34501de35")).toBe("12.ABC.345/01DE-35");
+  });
+});
+
+describe("valor por extenso", () => {
+  it.each([
+    [
+      185000,
+      "one thousand eight hundred fifty reais",
+      "mil oitocentos e cinquenta reais",
+      "mil ochocientos cincuenta reales",
+    ],
+    [100, "one real", "um real", "un real"],
+    [
+      92550,
+      "nine hundred twenty-five reais and fifty centavos",
       "novecentos e vinte e cinco reais e cinquenta centavos",
-    );
+      "novecientos veinticinco reales con cincuenta centavos",
+    ],
+    [
+      2_100_000,
+      "twenty-one thousand reais",
+      "vinte e um mil reais",
+      "veintiún mil reales",
+    ],
+    [
+      100_000_000,
+      "one million reais",
+      "um milhão de reais",
+      "un millón de reales",
+    ],
+    [10000, "one hundred reais", "cem reais", "cien reales"],
+    [0, "zero reais", "zero reais", "cero reales"],
+  ])("%i", (centavos, en, pt, es) => {
+    expect(valorPorExtenso(centavos, "en")).toBe(en);
+    expect(valorPorExtenso(centavos, "pt")).toBe(pt);
+    expect(valorPorExtenso(centavos, "es")).toBe(es);
   });
 });
 
 describe("recibo", () => {
-  it("contém locador, inquilino, período, valor e cidade", () => {
-    const texto = textoRecibo({
-      numero: 7,
-      locador: "Carlos Menezes (fictício)",
-      inquilino: "Marina Duarte (fictícia)",
-      imovel: "Apartamento 402",
-      endereco: "Rua das Palmeiras, 120",
-      cidade: "Campinas/SP",
-      competenciaRotulo: "maio de 2026",
-      valorCentavos: 185000,
-      forma: "Pix",
-      data: "2026-05-10",
-      parcial: false,
-      saldoCentavos: 0,
-    });
-    expect(texto).toContain("Recibo nº 007");
-    expect(texto).toContain("Marina Duarte");
-    expect(texto).toContain("maio de 2026");
-    expect(texto).toContain("mil oitocentos e cinquenta reais");
-    expect(texto).toContain("Campinas/SP, 10 de maio de 2026");
+  it("código MV- determinístico que muda com qualquer campo", () => {
+    expect(codigoRecibo(recibo)).toMatch(/^MV-[0-9A-F]{4}-[0-9A-F]{4}$/);
+    expect(codigoRecibo({ ...recibo })).toBe(codigoRecibo(recibo));
+    expect(codigoRecibo({ ...recibo, recebidoCentavos: 92501 })).not.toBe(
+      codigoRecibo(recibo),
+    );
+    // Vetor conhecido do FNV-1a 64: "a" -> af63dc4c8601ec8c.
+    expect(codigoIntegridade("a")).toBe("AF63-DC4C");
   });
 
-  it("recibo parcial declara o saldo", () => {
-    const texto = textoRecibo({
-      numero: 8,
-      locador: "Carlos",
-      inquilino: "Marina",
-      imovel: "Casa",
-      endereco: "Rua A, 1",
-      cidade: "Santos/SP",
-      competenciaRotulo: "junho de 2026",
-      valorCentavos: 92500,
-      forma: "Pix",
-      data: "2026-06-10",
-      parcial: true,
-      saldoCentavos: 92500,
-    });
-    expect(texto).toContain("Recebimento parcial");
-    expect(texto).toContain("Saldo em aberto");
+  it("texto nos três idiomas, com saldo no parcial", () => {
+    expect(textoRecibo(recibo, "en")).toContain("Partial payment");
+    expect(textoRecibo(recibo, "pt")).toContain("10 de maio de 2026");
+    expect(textoRecibo(recibo, "es")).toContain("Saldo pendiente");
+    expect(textoRecibo(recibo, "en")).toContain(codigoRecibo(recibo));
   });
 });
 
-describe("resumoAno", () => {
-  it("soma previsto, recebido e aberto do ano", () => {
-    const lista = gerarCompetencias(contrato);
-    const pagamentos = {
-      [lista[0].chave]: {
-        recebidoCentavos: 185000,
-        forma: "Pix",
-        data: "2026-01-10",
-        reciboNumero: 1,
+describe("backup", () => {
+  it("ida e volta preserva dados e hash", () => {
+    const estado = cadernetaExemplo("2026-12");
+    const lido = normalizarEstado(JSON.parse(JSON.stringify(estado)));
+    expect(lido).toEqual(estado);
+    expect(hashBackup(lido!)).toBe(hashBackup(estado));
+  });
+
+  it("recusa formato inválido", () => {
+    expect(normalizarEstado({ imoveis: [], contratos: [] })).toBeNull();
+    expect(normalizarEstado(null)).toBeNull();
+    const ruim = { ...estadoVazio(), proximoRecibo: "1" };
+    expect(normalizarEstado(ruim)).toBeNull();
+  });
+
+  it("migra a caderneta 1.0", () => {
+    const lido = normalizarEstado({
+      locador: "Carlos",
+      imoveis: [{ id: "i1", nome: "Casa", endereco: "Rua A", cidade: "X/SP" }],
+      contratos: [{ ...contrato, reajustes: [] }],
+      pagamentos: {
+        "c1:2026-01": {
+          recebidoCentavos: 92500,
+          forma: "Dinheiro",
+          data: "2026-01-10",
+          reciboNumero: 3,
+        },
       },
-      [lista[1].chave]: {
-        recebidoCentavos: 92500,
-        forma: "Pix",
-        data: "2026-02-10",
-        reciboNumero: 2,
-      },
-    };
-    const resumo = resumoAno(lista, pagamentos, "2026");
-    expect(resumo.recebidoCentavos).toBe(277500);
-    expect(resumo.previstoCentavos).toBe(6 * 185000 + 6 * 195000);
-    expect(resumo.emAbertoCentavos).toBe(resumo.previstoCentavos - 277500);
+      proximoRecibo: 4,
+    });
+    expect(lido?.recibos[0]).toMatchObject({
+      numero: 3,
+      forma: "cash",
+      saldoCentavos: 92500,
+      locador: "Carlos",
+    });
   });
 });

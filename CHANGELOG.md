@@ -1,5 +1,15 @@
 # Changelog
 
+## Não lançado
+
+- Identidade verde-oliva sobre linho; landing com comparativo lado a lado.
+- EN (padrão), PT-BR e ES, inclusive recibo e valor por extenso.
+- App em três abas; um recibo imutável por recebimento, com código `MV-`.
+- Importação validada com prévia; dados da 1.0 migrados automaticamente.
+- Fim da demo pré-carregada e dos planos; exemplo só a pedido no estado
+  vazio, com opção de apagar a caderneta.
+- Máscaras de telefone e CPF/CNPJ.
+
 ## 1.0.0 — 2026-12-14
 
 - Caderneta offline do locador pessoa física: imóveis, contratos e

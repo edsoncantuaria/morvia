@@ -1,7 +1,5 @@
 # Avisos legais — Morvia
 
-- A Morvia é uma **demonstração**: os imóveis, inquilinos e valores exibidos
-  são fictícios e servem para mostrar o fluxo.
 - Não é software de imobiliária completo: sem boleto registrado, sem garantia
   locatícia, sem integração com banco e sem cobrança automática.
 - **Não calcula imposto de aluguel** (carnê-leão) nem orienta sobre a Lei do
@@ -12,3 +10,6 @@
 - Os dados ficam no armazenamento local do navegador de quem usa. Exportar em
   JSON é a forma de guardar cópia; limpar os dados do navegador apaga a
   caderneta.
+- O código `MV-XXXX-XXXX` e o hash do backup detectam alterações de
+  conteúdo; não são assinatura digital nem prova de autoria.
+- Ícones: [Iconoir](https://iconoir.com), licença MIT.

@@ -2,27 +2,27 @@
 
 [English](README.md) · **[Português](README.pt-BR.md)** · [Español](README.es.md)
 
-**O aluguel do mês, sem planilha.** Caderneta offline do locador pessoa
-física: competências geradas, recebimento em um toque e recibo pronto para
-imprimir — direto no navegador, sem conta e sem servidor.
+**Aluguel do mês, sem ponta solta.** Caderneta offline do locador pessoa
+física: competências mensais, recebimento parcial e recibos numerados
+verificáveis — no navegador, sem conta, sem servidor e sem mensalidade.
+Interface e recibos em inglês, português e espanhol.
 
-![Landing da Morvia: parede índigo-noite, porta coral entreaberta com luz âmbar e o recibo do mês](capturas/landing-1440.png)
+![Landing da Morvia: planilha solta e conversa lado a lado com a caderneta mensal](capturas/landing-1440.png)
 
 ## O que faz
 
-- **Imóvel + contrato → competências geradas** mês a mês, com vencimento e
-  status (em aberto, atrasado, parcial, recebido).
-- **Recebimento integral, metade ou parcial**, com forma (Pix, transferência,
-  dinheiro, boleto do banco do inquilino) e saldo sempre visível.
-- **Recibo numerado com valor por extenso**, pronto para imprimir ou salvar
-  em PDF; recibo parcial declara o saldo em aberto.
-- **Reajuste registrado, não calculado**: o locador informa o novo valor e a
-  partir de qual competência ele vale. Nenhum índice é calculado.
-- **Resumo do mês e do ano** (a receber, recebido, em aberto).
-- **Exportar/importar em JSON** e demonstração restaurável. Os dados ficam
-  só no navegador de quem usa.
+- **Imóvel + contrato → competências geradas** mês a mês (pago, parcial, em
+  aberto, atrasado), com filtro por status.
+- **Recebimento integral, metade ou parcial** (Pix, transferência, dinheiro,
+  boleto), cada um com o próprio recibo.
+- **Recibo numerado verificável**: valor por extenso, emissor, competência e
+  código de integridade `MV-XXXX-XXXX`; imprimir/PDF ou copiar. O código
+  detecta alteração; não é assinatura digital.
+- **Reajuste registrado, não calculado.**
+- **Backup local**: exportar JSON, e importar com prévia (totais e hash de
+  integridade) antes de substituir qualquer coisa.
 
-![A caderneta: competências com fechadura numerada à esquerda, recibo à direita](capturas/caderneta-1440.png)
+![A caderneta: resumo, competências e recibo](capturas/caderneta-1440.png)
 
 | Celular — landing | Celular — caderneta |
 |---|---|
@@ -30,21 +30,15 @@ imprimir — direto no navegador, sem conta e sem servidor.
 
 ## Recorte (o que a Morvia não é)
 
-A Morvia é a caderneta de quem tem um ou poucos imóveis e quer sair da
-planilha hoje. Não é software de imobiliária (sem repasse, vistoria ou funil
-de locação), não cobra via Pix, não calcula índice de reajuste e não calcula
-imposto de aluguel (carnê-leão). Avisos completos em [LEGAL.md](LEGAL.md).
-Todos os dados da demonstração são fictícios, e os preços dos planos são
-valores de demonstração.
+A Morvia é de quem tem um ou poucos imóveis. Não é software de imobiliária,
+não cobra ninguém e não calcula índice de reajuste nem imposto de aluguel.
+Avisos completos em [LEGAL.md](LEGAL.md).
 
 ## Identidade
 
-"A porta": parede índigo-noite `#232946`, porta coral `#E07A5F` entreaberta
-com luz âmbar `#FFD56A` vazando pela fresta, competências como fechaduras
-numeradas e o recibo como folha que assenta. Besley nos títulos e valores,
-Figtree na interface. Referências de princípio (não de visual): apps de
-locador offline sem cadastro (Meus Aluguéis, Aluguel Fácil) — abrir e usar,
-sem conta; e recibos domésticos em papel — número, extenso e assinatura.
+Verde-oliva profundo `#4A5D23` sobre linho quente `#F8F7F2`, filetes finos e
+raio 3–4px; Besley nos títulos, Figtree na interface, monoespaçada tabular
+em valores e códigos.
 
 ## Como rodar
 

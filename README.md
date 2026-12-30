@@ -2,28 +2,27 @@
 
 **[English](README.md)** · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-**The monthly rent, without a spreadsheet.** Offline ledger for the
-individual landlord: generated billing periods, one-tap payment recording
-and a receipt ready to print — right in the browser, no account and no
-server.
+**Rent day, fully accounted for.** Offline ledger for the individual
+landlord: monthly installments, partial payments and verifiable numbered
+receipts — in the browser, with no account, no server and no fees.
+Interface and receipts in English, Portuguese and Spanish.
 
-![Morvia landing page: indigo-night wall, coral door ajar with amber light and the month's receipt](capturas/landing-1440.png)
+![Morvia landing page: loose spreadsheet and chat side by side with the Morvia monthly ledger](capturas/landing-1440.png)
 
 ## What it does
 
-- **Property + contract → billing periods** generated month by month, with
-  due date and status (open, late, partial, paid).
-- **Full, half or partial payment**, with method (Pix, bank transfer, cash,
-  tenant's bank slip) and the balance always visible.
-- **Numbered receipt with the amount spelled out**, ready to print or save
-  as PDF; a partial receipt states the open balance.
-- **Adjustment recorded, not calculated**: the landlord enters the new
-  amount and from which billing period it applies. No index is computed.
-- **Monthly and yearly summary** (to receive, received, open).
-- **Export/import as JSON** and a restorable demo. Data stays only in the
-  user's browser.
+- **Property + contract → billing periods** generated month by month (paid,
+  partial, open, overdue), filterable by status.
+- **Full, half or partial payment** (Pix, bank transfer, cash, bank slip),
+  each one issuing its own receipt.
+- **Verifiable numbered receipt**: amount in words, issuer, period and an
+  `MV-XXXX-XXXX` integrity code; print/PDF or copy. The code detects
+  changes; it is not a digital signature.
+- **Rent adjustment recorded, not calculated.**
+- **Local backup**: JSON export, and import with a preview (counts and
+  integrity hash) before anything is replaced.
 
-![The ledger: billing periods with numbered locks on the left, receipt on the right](capturas/caderneta-1440.png)
+![The ledger: summary, billing periods and receipt](capturas/caderneta-1440.png)
 
 | Mobile — landing | Mobile — ledger |
 |---|---|
@@ -31,22 +30,15 @@ server.
 
 ## Scope (what Morvia is not)
 
-Morvia is the ledger for someone who owns one or a few properties and wants
-to leave the spreadsheet today. It is not real-estate agency software (no
-disbursement, inspection or rental funnel), does not charge via Pix, does
-not calculate adjustment indices and does not calculate rental tax
-(carnê-leão). Full notices in [LEGAL.md](LEGAL.md). All demo data is
-fictional, and plan prices are demo values.
+Morvia is for someone who owns one or a few properties. It is not agency
+software, does not charge anyone, and calculates neither adjustment indices
+nor rental tax. Full notices in [LEGAL.md](LEGAL.md).
 
 ## Identity
 
-"The door": indigo-night wall `#232946`, coral door `#E07A5F` ajar with
-amber light `#FFD56A` leaking through the gap, billing periods as numbered
-locks and the receipt as a sheet that settles. Besley for headings and
-amounts, Figtree for the interface. Principle references (not visual):
-offline landlord apps without sign-up (Meus Aluguéis, Aluguel Fácil) —
-open and use, no account; and household paper receipts — number, words and
-signature.
+Deep olive `#4A5D23` on warm linen `#F8F7F2`, hairlines and 3–4px corners;
+Besley for headings, Figtree for the interface, tabular monospace for
+amounts and codes.
 
 ## Running
 

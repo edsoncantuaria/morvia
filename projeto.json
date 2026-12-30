@@ -1,20 +1,30 @@
 {
   "nome": "Morvia",
   "slug": "morvia",
-  "descricao": "Caderneta offline do locador pessoa física (1 a poucos imóveis): competências geradas, recebimento integral/metade/parcial com saldo, recibo numerado com valor por extenso para imprimir/PDF, reajuste como rótulo + valor informado, export/import JSON. Sem conta, sem servidor, sem índice e sem carnê-leão — recorte distinto do Zelo (app completo com índice, carnê-leão e link público) e do Alvra (imobiliária: repasse, vistoria, funil).",
+  "descricao": "Caderneta offline do locador pessoa física (1 a poucos imóveis): competências geradas, recebimento integral/metade/parcial com saldo, recibo numerado com valor por extenso para imprimir/PDF, reajuste como rótulo + valor informado, export com hash e import com prévia, EN/PT-BR/ES. Sem conta, sem servidor, sem índice e sem carnê-leão — recorte distinto do Zelo (app completo com índice, carnê-leão e link público) e do Alvra (imobiliária: repasse, vistoria, funil).",
   "nome_origem": "Morvia = moradia + via: a via/caderneta por onde o aluguel da moradia passa todo mês. Nome cunhado, curto e sem colisão com os 42 sistemas existentes.",
   "paleta": [
-    "#232946 índigo-noite (parede da landing e da caderneta)",
-    "#E07A5F coral (a porta, ação primária e faixa do recibo)",
-    "#FFD56A luz âmbar (fresta da porta, maçaneta, selo)",
-    "#FAF7F2 parede clara (fundo das folhas)",
-    "#FFFDF9 folha do recibo",
-    "#2B2D42 tinta"
+    "#F8F7F2 linho quente (fundo)",
+    "#FFFFFF superfície",
+    "#EFECE3 recesso",
+    "#DDD9CE filete",
+    "#1B1D16 tinta",
+    "#4A5D23 verde-oliva (ação)"
   ],
-  "fontes": ["Besley (títulos, valores e recibo)", "Figtree (interface)"],
-  "forma": "porta coral entreaberta em perspectiva com luz vazando pela fresta; competências como fechaduras numeradas; recibo como folha que assenta com faixa coral; raio 14",
-  "navegacao": "página única: hero da porta → três gestos → caderneta (lista de competências à esquerda, recibo à direita; empilha no celular) → planos demo",
-  "anti_padrao": ["papel pautado + rio verde do Zelo", "planta baixa petróleo do Alvra", "rail lateral", "grade de cards iguais", "Inter como fonte principal", "select nativo"],
-  "campo": "índigo-noite #232946 dominante com porta coral #E07A5F e luz #FFD56A; folhas claras #FAF7F2 dentro da caderneta",
-  "layout": "Forma: porta entreaberta com fresta de luz, fechaduras nas competências, folha de recibo com faixa coral; Navegação: página única hero→caderneta→planos, lista+recibo lado a lado; Anti-padrão: rio do Zelo, planta do Alvra, rail, cards iguais; Campo: índigo-noite #232946 com coral #E07A5F; Vite + TypeScript sem framework, dados no navegador; animação-assinatura: a porta abre e a luz respira, o recibo assenta como folha, reduced-motion troca direto"
+  "fontes": [
+    "Besley (títulos)",
+    "Figtree (interface)",
+    "monoespaçada tabular do sistema (valores e códigos)"
+  ],
+  "forma": "filetes de 1px, raio 3-4px, recibo com filete oliva no topo e carimbo PAID/PAGO; monograma M em porta geométrica",
+  "navegacao": "landing comparativa; app com topbar fixa e três abas horizontais com filete oliva (Ledger, Properties & Contracts, Receipts & Backup)",
+  "anti_padrao": [
+    "hero 2 colunas com card",
+    "planos",
+    "pill 999px",
+    "dark console",
+    "select/confirm nativo"
+  ],
+  "campo": "linho quente claro #F8F7F2 com verde-oliva #4A5D23 contido em ação e foco",
+  "layout": "cabeçalho editorial compacto + comparativo antes/depois lado a lado; app lista + recibo; troca de competência em transform/opacity, reduced-motion direto"
 }
